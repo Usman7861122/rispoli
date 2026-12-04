@@ -1,0 +1,52 @@
+# Builds the Astro site and copies it to the S3 bucket "rispoli-website" on every push to main.
+# Uses an IAM user's access keys saved as GitHub secrets (no OIDC). Setup steps: docs/aws-deploy.md
+name: Deploy to S3
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-s3
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  BUCKET: rispoli-website
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+      - run: npm run build
+
+      - name: Sign in to AWS with access keys
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: ${{ vars.AWS_REGION }}
+
+      # Pages and other files: short cache, so edits show up fast.
+      - name: Upload site
+        run: aws s3 sync dist/ "s3://${BUCKET}" --delete --exclude "_astro/*" --cache-control "public,max-age=300"
+
+      # Built CSS and JS have a hash in the file name, so they can be cached for a year.
+      - name: Upload built assets
+        run: aws s3 sync dist/_astro "s3://${BUCKET}/_astro" --delete --cache-control "public,max-age=31536000,immutable"
+
+      # Optional: clear the CloudFront cache when a distribution is connected.
+      - name: Clear CloudFront cache
+        if: ${{ vars.CLOUDFRONT_DISTRIBUTION_ID != '' }}
+        run: aws cloudfront create-invalidation --distribution-id "${{ vars.CLOUDFRONT_DISTRIBUTION_ID }}" --paths "/*"
