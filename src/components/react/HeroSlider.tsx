@@ -120,12 +120,15 @@ export default function HeroSlider({ slides, bookingUrl, locations }: { slides: 
             animate={{ opacity: active ? 1 : 0 }}
             transition={{ duration: 0.9, ease: 'easeInOut' }}
           >
-            <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_90%_at_75%_40%,#17356f_0%,#0a1b3d_70%)]" />
+            <div className={`absolute inset-0 ${s.kind === 'team' ? 'bg-[#0c1d15]' : 'bg-[radial-gradient(ellipse_80%_90%_at_75%_40%,#17356f_0%,#0a1b3d_70%)]'}`} />
+            {s.kind === 'team' && (
+              <img src={s.image} alt="" aria-hidden="true" loading="lazy" className="absolute inset-0 hidden h-full w-full scale-125 object-cover opacity-45 blur-2xl lg:block" />
+            )}
             <Photo s={s} active={active} first={idx === 0} />
 
             {/* Navy layers: left side for text, bottom for the tabs, top for the header */}
-            <div className={`absolute inset-0 bg-gradient-to-t from-navy-deep via-navy-deep/55 to-navy-deep/25 ${s.kind === 'team' ? 'lg:bg-gradient-to-l lg:from-navy-deep lg:via-navy-deep/70 lg:via-[30%] lg:to-transparent lg:to-[58%]' : 'lg:bg-gradient-to-r lg:from-navy-deep lg:via-navy-deep/65 lg:via-[38%] lg:to-transparent lg:to-[72%]'}`} />
-            <div className="absolute inset-x-0 bottom-0 hidden h-40 bg-gradient-to-t from-navy-deep to-transparent lg:block" />
+            <div className={`absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent ${s.kind === 'team' ? 'lg:bg-gradient-to-l lg:from-[#0c1d15] lg:via-[#0c1d15]/80 lg:via-[30%] lg:to-transparent lg:to-[58%]' : 'lg:bg-gradient-to-r lg:from-navy-deep lg:via-navy-deep/65 lg:via-[38%] lg:to-transparent lg:to-[72%]'}`} />
+            <div className={`absolute inset-x-0 bottom-0 hidden h-40 bg-gradient-to-t ${s.kind === 'team' ? 'from-[#0c1d15]' : 'from-navy-deep'} to-transparent lg:block`} />
 
             {/* Text layer (left) */}
             <div className={`relative mx-auto flex h-full max-w-[1400px] items-end px-6 pb-44 lg:items-center lg:px-12 lg:pb-28 lg:pt-24 ${s.kind === 'team' ? 'lg:justify-end' : ''}`}>
