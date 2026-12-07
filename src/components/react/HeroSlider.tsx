@@ -71,7 +71,7 @@ function Photo({ s, active, first }: { s: HeroSlide; active: boolean; first: boo
     : { WebkitMaskImage: 'linear-gradient(to right, transparent 0%, #000 34%)', maskImage: 'linear-gradient(to right, transparent 0%, #000 34%)' };
   return (
     <motion.div
-      className={`absolute right-0 ${team ? 'inset-y-0 left-0 lg:inset-y-auto lg:bottom-0 lg:left-0 lg:right-[38%]' : 'inset-y-0 left-0 lg:left-[34%]'}`}
+      className={`absolute right-0 ${team ? 'inset-y-0 left-0' : 'inset-y-0 left-0 lg:left-[34%]'}`}
       initial={false}
       animate={{ scale: active || reduce ? 1 : 1.06 }}
       transition={{ duration: 6, ease: 'linear' }}
@@ -81,7 +81,7 @@ function Photo({ s, active, first }: { s: HeroSlide; active: boolean; first: boo
         alt={s.imageAlt}
         referrerPolicy="no-referrer"
         loading={first ? 'eager' : 'lazy'}
-        className={team ? "h-full w-full object-cover lg:h-auto lg:object-contain lg:[mask-image:linear-gradient(to_left,transparent_0%,#000_24%),linear-gradient(to_bottom,transparent_0%,#000_32%)] lg:[mask-composite:intersect] lg:[-webkit-mask-composite:source-in]" : "h-full w-full object-cover"}
+        className={"h-full w-full object-cover"}
         style={{ objectPosition: s.position, ...mask }}
       />
     </motion.div>
@@ -120,21 +120,18 @@ export default function HeroSlider({ slides, bookingUrl, locations }: { slides: 
             animate={{ opacity: active ? 1 : 0 }}
             transition={{ duration: 0.9, ease: 'easeInOut' }}
           >
-            <div className={`absolute inset-0 ${s.kind === 'team' ? 'bg-[#0c1d15]' : 'bg-[radial-gradient(ellipse_80%_90%_at_75%_40%,#17356f_0%,#0a1b3d_70%)]'}`} />
-            {s.kind === 'team' && (
-              <img src={s.image} alt="" aria-hidden="true" loading="lazy" className="absolute inset-0 hidden h-full w-full scale-125 object-cover opacity-45 blur-2xl lg:block" />
-            )}
+            <div className={`absolute inset-0 ${s.kind === 'team' ? 'bg-black' : 'bg-[radial-gradient(ellipse_80%_90%_at_75%_40%,#17356f_0%,#0a1b3d_70%)]'}`} />
             <Photo s={s} active={active} first={idx === 0} />
 
             {/* Navy layers: left side for text, bottom for the tabs, top for the header */}
-            <div className={`absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent ${s.kind === 'team' ? 'lg:bg-gradient-to-l lg:from-[#0c1d15] lg:via-[#0c1d15]/80 lg:via-[30%] lg:to-transparent lg:to-[58%]' : 'lg:bg-gradient-to-r lg:from-navy-deep lg:via-navy-deep/65 lg:via-[38%] lg:to-transparent lg:to-[72%]'}`} />
-            <div className={`absolute inset-x-0 bottom-0 hidden h-40 bg-gradient-to-t ${s.kind === 'team' ? 'from-[#0c1d15]' : 'from-navy-deep'} to-transparent lg:block`} />
+            <div className={`absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent ${s.kind === 'team' ? 'lg:bg-gradient-to-l lg:from-black/65 lg:via-black/30 lg:via-[35%] lg:to-transparent lg:to-[60%]' : 'lg:bg-gradient-to-r lg:from-navy-deep lg:via-navy-deep/65 lg:via-[38%] lg:to-transparent lg:to-[72%]'}`} />
+            <div className={`absolute inset-x-0 bottom-0 hidden h-40 bg-gradient-to-t ${s.kind === 'team' ? 'from-black/60' : 'from-navy-deep'} to-transparent lg:block`} />
 
             {/* Text layer (left) */}
-            <div className={`relative mx-auto flex h-full max-w-[1400px] items-end px-6 pb-44 lg:items-center lg:px-12 lg:pb-28 lg:pt-24 ${s.kind === 'team' ? 'lg:justify-end' : ''}`}>
-              <div className={s.kind === 'team' ? 'max-w-[42rem] lg:max-w-[30rem]' : 'max-w-[42rem]'}>
+            <div className={`relative mx-auto flex h-full max-w-[1400px] items-end px-6 pb-44 lg:items-center lg:px-12 lg:pb-28 lg:pt-24 ${s.kind === 'team' ? 'lg:items-end lg:justify-end lg:pb-24' : ''}`}>
+              <div className={s.kind === 'team' ? 'max-w-[42rem] lg:max-w-[24rem] [&_h2]:lg:text-[clamp(2rem,3vw,3rem)]' : 'max-w-[42rem]'}>
                 <motion.p
-                  className={`flex items-center gap-4 text-[12px] font-semibold uppercase tracking-[0.26em] sm:text-[13px] ${'text-white'}`}
+                  className={`${s.kind === 'team' ? 'lg:hidden ' : ''}flex items-center gap-4 text-[12px] font-semibold uppercase tracking-[0.26em] sm:text-[13px] ${'text-white'}`}
                   initial={false}
                   animate={active ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }}
                   transition={{ duration: 0.6, delay: active ? 0.1 : 0 }}
@@ -173,7 +170,7 @@ export default function HeroSlider({ slides, bookingUrl, locations }: { slides: 
                 </motion.div>
 
                 <motion.p
-                  className="mt-9 hidden border-t border-white/15 pt-5 text-[12px] uppercase tracking-[0.22em] text-white/60 lg:block"
+                  className={`mt-9 hidden border-t border-white/15 pt-5 text-[12px] uppercase tracking-[0.22em] text-white/60 ${s.kind === 'team' ? '' : 'lg:block'}`}
                   initial={false}
                   animate={{ opacity: active ? 1 : 0 }}
                   transition={{ duration: 0.7, delay: active ? 1 : 0 }}
