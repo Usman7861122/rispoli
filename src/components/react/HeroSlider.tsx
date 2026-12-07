@@ -71,7 +71,7 @@ function Photo({ s, active, first }: { s: HeroSlide; active: boolean; first: boo
     : { WebkitMaskImage: 'linear-gradient(to right, transparent 0%, #000 34%)', maskImage: 'linear-gradient(to right, transparent 0%, #000 34%)' };
   return (
     <motion.div
-      className={`absolute inset-y-0 right-0 ${team ? 'left-0' : 'left-0 lg:left-[34%]'}`}
+      className={`absolute right-0 ${team ? 'inset-y-0 left-0 lg:inset-y-auto lg:bottom-0 lg:left-[30%]' : 'inset-y-0 left-0 lg:left-[34%]'}`}
       initial={false}
       animate={{ scale: active || reduce ? 1 : 1.06 }}
       transition={{ duration: 6, ease: 'linear' }}
@@ -81,7 +81,7 @@ function Photo({ s, active, first }: { s: HeroSlide; active: boolean; first: boo
         alt={s.imageAlt}
         referrerPolicy="no-referrer"
         loading={first ? 'eager' : 'lazy'}
-        className="h-full w-full object-cover"
+        className={team ? "h-full w-full object-cover lg:h-auto lg:object-contain lg:[mask-image:linear-gradient(to_right,transparent_0%,#000_24%),linear-gradient(to_bottom,transparent_0%,#000_32%)] lg:[mask-composite:intersect] lg:[-webkit-mask-composite:source-in]" : "h-full w-full object-cover"}
         style={{ objectPosition: s.position, ...mask }}
       />
     </motion.div>
@@ -131,7 +131,7 @@ export default function HeroSlider({ slides, bookingUrl, locations }: { slides: 
             <div className="relative mx-auto flex h-full max-w-[1400px] items-end px-6 pb-44 lg:items-center lg:px-12 lg:pb-28 lg:pt-24">
               <div className="max-w-[42rem]">
                 <motion.p
-                  className={`flex items-center gap-4 text-[12px] font-semibold uppercase tracking-[0.26em] sm:text-[13px] ${s.kind === 'team' ? 'text-white' : 'text-palm-light'}`}
+                  className={`flex items-center gap-4 text-[12px] font-semibold uppercase tracking-[0.26em] sm:text-[13px] ${'text-white'}`}
                   initial={false}
                   animate={active ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }}
                   transition={{ duration: 0.6, delay: active ? 0.1 : 0 }}
@@ -166,6 +166,7 @@ export default function HeroSlider({ slides, bookingUrl, locations }: { slides: 
                 >
                   <Cta href={bookingUrl} label="Book a visit" external />
                   <Cta href={s.cta.href} label={s.cta.label} ghost />
+                  {s.website && <Cta href={s.website.href} label={s.website.label} ghost external />}
                 </motion.div>
 
                 <motion.p
@@ -194,12 +195,13 @@ export default function HeroSlider({ slides, bookingUrl, locations }: { slides: 
 
       {/* Slide tabs: each one fills while its slide is showing */}
       <div className="absolute inset-x-0 bottom-0 z-20">
-        <div role="tablist" aria-label="Choose a slide" className="mx-auto grid max-w-[1400px] grid-cols-3 gap-3 px-6 pb-[4.75rem] sm:max-w-3xl md:pb-9 lg:mx-0 lg:ml-[max(0px,calc((100vw-1400px)/2))] lg:px-12">
+        <div role="tablist" aria-label="Choose a slide" className="mx-auto grid max-w-[1400px] grid-cols-5 gap-2 px-6 pb-[4.75rem] sm:max-w-3xl sm:gap-3 md:pb-9 lg:max-w-none lg:w-[min(100%,52rem)] lg:mx-0 lg:ml-[max(0px,calc((100vw-1400px)/2))] lg:px-12">
           {slides.map((s, idx) => {
             const active = idx === i;
             return (
               <button key={s.id} role="tab" aria-selected={active} aria-label={`Show slide: ${s.tab}`} onClick={() => setI(idx)} className="group text-left">
-                <span className={`block text-[12px] font-semibold uppercase tracking-[0.2em] text-white transition-opacity ${active ? 'opacity-100' : 'opacity-50 group-hover:opacity-90'}`}>
+                <span className={`block text-[10px] font-semibold uppercase leading-tight tracking-[0.08em] text-white transition-opacity sm:text-[12px] sm:tracking-[0.16em] ${active ? 'opacity-100' : 'opacity-50 group-hover:opacity-90'}`}>
+                  <span className="block text-[9px] font-medium tracking-[0.2em] text-palm-light sm:text-[10px]">Meet</span>
                   {s.tab}
                 </span>
                 <span className="relative mt-3 block h-[2px] overflow-hidden bg-white/25">

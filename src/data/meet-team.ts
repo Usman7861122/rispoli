@@ -37,7 +37,7 @@ export const meetTeam = {
     ],
     others: [
       { name: 'Joana Queen Borres', role: 'Office Manager' },
-      { name: 'Kylie Meng-Lin', role: 'Medical Assistant / Office Support' },
+      { name: 'Nicholas Chib', role: 'Medical Assistant / Office Support' },
       { name: 'Gleona (Gem) Marie Sopelario', role: 'Back Office Support' },
       { name: 'Shayne Datanagan', role: 'Back Office Support' },
       { name: 'Arlene Duenos', role: 'Front Office Support' },
