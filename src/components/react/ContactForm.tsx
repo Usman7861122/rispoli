@@ -20,6 +20,8 @@ export default function ContactForm({ api, interests }: { api: string; interests
   const field = 'w-full rounded border border-ink/20 px-4 py-3';
   return (
     <form onSubmit={onSubmit} className="grid gap-4">
+      {/* Bot trap: hidden from people, bots fill it in and the server drops the message */}
+      <div aria-hidden="true" className="absolute -left-[9999px]"><label>Company<input name="company" tabIndex={-1} autoComplete="off" /></label></div>
       <input name="name" required placeholder="Full name" aria-label="Full name" className={field} />
       <input name="phone" required type="tel" placeholder="Phone" aria-label="Phone" className={field} />
       <input name="email" type="email" placeholder="Email" aria-label="Email" className={field} />
