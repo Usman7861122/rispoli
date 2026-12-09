@@ -15,7 +15,14 @@ export default function ContactForm({ api, interests }: { api: string; interests
     }
   }
 
-  if (status === 'done') return <p role="status">Thank you. We will call you soon.</p>;
+  if (status === 'done') {
+    return (
+      <div role="status" className="rounded-xl bg-palm-soft p-8">
+        <p className="font-display text-3xl text-navy-deep">Thank you.</p>
+        <p className="mt-3 text-[18px] leading-relaxed text-navy-deep/85">We got your message. Our team will call you on the next business day.</p>
+      </div>
+    );
+  }
 
   const field = 'w-full rounded border border-ink/20 px-4 py-3';
   return (

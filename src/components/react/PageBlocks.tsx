@@ -372,7 +372,7 @@ export function ContactBlocks({ offices, services, phone, fax, email, hours, api
               <div role="status" className="mt-10 rounded-xl bg-palm-soft p-8">
                 <p className="font-display text-3xl text-navy-deep">{status === 'mail' ? 'Almost done.' : 'Thank you.'}</p>
                 <p className="mt-3 text-[18px] leading-relaxed text-navy-deep/85">
-                  {status === 'mail' ? `Your email app should open with your message ready. Press send to finish. If nothing opens, please call us at ${phone}.` : 'We got your message and will call you soon.'}
+                  {status === 'mail' ? `Your email app should open with your message ready. Press send to finish. If nothing opens, please call us at ${phone}.` : 'We got your message. Our team will call you on the next business day.'}
                 </p>
                 <button type="button" onClick={() => setStatus('idle')} className={`${btnGhostLight} mt-6`}>Send another message</button>
               </div>
