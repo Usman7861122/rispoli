@@ -97,7 +97,7 @@ export function ServiceHero({ data, photo, bookingUrl, phone }: {
             ))}
           </motion.ul>
           <motion.div {...fade(0.32)} className="mt-10 flex flex-wrap gap-4">
-            <a href={bookingUrl} target="_blank" rel="noopener" className={btnPrimary}>
+            <a href={bookingUrl} className={btnPrimary}>
               <span aria-hidden="true" className="absolute inset-0 -translate-x-full bg-white transition-transform duration-500 group-hover:translate-x-0" />
               <span className="relative transition-colors duration-500 group-hover:text-navy">Book appointment</span>
             </a>
@@ -372,7 +372,7 @@ export function ServiceLocations({ title, accent, text, cards, bookingUrl, phone
                   <span className="mt-4 text-[12px] font-semibold uppercase tracking-[0.18em] text-palm">Providers here</span>
                   <span className="mt-1 text-[16px] leading-snug text-navy-deep">{c.providers.join(' · ')}</span>
                   <span className="mt-6 flex flex-wrap gap-3">
-                    <a href={bookingUrl} target="_blank" rel="noopener" className="rounded-full bg-palm px-5 py-2.5 text-[12px] font-semibold uppercase tracking-[0.18em] text-white transition-colors duration-300 hover:bg-navy-deep">Book here</a>
+                    <a href={bookingUrl} className="rounded-full bg-palm px-5 py-2.5 text-[12px] font-semibold uppercase tracking-[0.18em] text-white transition-colors duration-300 hover:bg-navy-deep">Book here</a>
                     <a href={map(c)} target="_blank" rel="noopener" className={btnGhostLight}>Directions</a>
                   </span>
                 </span>
@@ -490,7 +490,7 @@ export function HubOffices({ title, accent, text, offices, bookingUrl, phone, gr
                   ))}
                 </span>
                 <span className="mt-6 flex flex-wrap gap-3">
-                  <a href={bookingUrl} target="_blank" rel="noopener" className="rounded-full bg-palm px-5 py-2.5 text-[12px] font-semibold uppercase tracking-[0.18em] text-white transition-colors duration-300 hover:bg-navy-deep">Book here</a>
+                  <a href={bookingUrl} className="rounded-full bg-palm px-5 py-2.5 text-[12px] font-semibold uppercase tracking-[0.18em] text-white transition-colors duration-300 hover:bg-navy-deep">Book here</a>
                 </span>
               </span>
             </motion.li>

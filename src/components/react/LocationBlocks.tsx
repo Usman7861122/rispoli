@@ -41,7 +41,7 @@ export function LocVisit({ city, street, cityLine, phone, fax, email, hours, dir
                 <div className="sm:col-span-2"><dt className="text-[12px] font-semibold uppercase tracking-[0.2em] text-palm">Email</dt><dd className="mt-1"><a className="break-all text-navy-deep hover:text-palm" href={`mailto:${email}`}>{email}</a></dd></div>
               </dl>
               <div className="mt-7 flex flex-wrap gap-3">
-                <a href={bookingUrl} target="_blank" rel="noopener" className="rounded-full bg-palm px-6 py-3 text-[12px] font-semibold uppercase tracking-[0.18em] text-white transition-colors duration-300 hover:bg-navy-deep">Book appointment</a>
+                <a href={bookingUrl} className="rounded-full bg-palm px-6 py-3 text-[12px] font-semibold uppercase tracking-[0.18em] text-white transition-colors duration-300 hover:bg-navy-deep">Book appointment</a>
                 <a href={directions} target="_blank" rel="noopener" className={btnGhostLight}>Get directions</a>
                 <a href={tel(phone)} className={btnGhostLight}>Call now</a>
               </div>

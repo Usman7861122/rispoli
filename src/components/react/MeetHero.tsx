@@ -37,7 +37,7 @@ export default function MeetHero({ data, bookingUrl, phone }: Props) {
             ))}
           </motion.ul>
           <motion.div {...fade(0.32)} className="mt-10 flex flex-wrap gap-4">
-            <a href={bookingUrl} target="_blank" rel="noopener" className="group relative inline-flex items-center overflow-hidden rounded-full bg-palm px-8 py-4 text-[13px] font-semibold uppercase tracking-[0.2em] text-white">
+            <a href={bookingUrl} className="group relative inline-flex items-center overflow-hidden rounded-full bg-palm px-8 py-4 text-[13px] font-semibold uppercase tracking-[0.2em] text-white">
               <span aria-hidden="true" className="absolute inset-0 -translate-x-full bg-white transition-transform duration-500 group-hover:translate-x-0" />
               <span className="relative transition-colors duration-500 group-hover:text-navy">Book appointment</span>
             </a>

@@ -8,7 +8,7 @@ export default function ContactForm({ api, interests }: { api: string; interests
     e.preventDefault();
     setStatus('sending');
     try {
-      const res = await fetch(api, { method: 'POST', body: new FormData(e.currentTarget) });
+      const res = await fetch(api, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...Object.fromEntries(new FormData(e.currentTarget).entries()), form: 'home' }) });
       setStatus(res.ok ? 'done' : 'error');
     } catch {
       setStatus('error');

@@ -164,7 +164,7 @@ export default function HeroSlider({ slides, bookingUrl, locations }: { slides: 
                   animate={active ? { opacity: 1, y: 0 } : { opacity: 0, y: 14 }}
                   transition={{ duration: 0.7, delay: active ? 0.8 : 0 }}
                 >
-                  <Cta href={bookingUrl} label="Book a visit" external />
+                  <Cta href={bookingUrl} label="Book a visit" />
                   <Cta href={s.cta.href} label={s.cta.label} ghost />
                   {s.website && <Cta href={s.website.href} label={s.website.label} ghost external />}
                 </motion.div>

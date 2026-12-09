@@ -29,7 +29,7 @@ const stub = services.find((s) => s.slug === slug);
   <PageLayout title={stub!.title} eyebrow="Services" lede={stub!.short}>
     <Section>
       <p class="max-w-2xl text-ink/70">This page is coming soon. Call us on {site.phone} to learn more.</p>
-      <div class="mt-6"><Button href={site.bookingUrl} external>Book a consultation</Button></div>
+      <div class="mt-6"><Button href={site.bookingUrl}>Book a consultation</Button></div>
     </Section>
   </PageLayout>
 )}

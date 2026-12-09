@@ -112,7 +112,7 @@ export default function Header({ nav, bookingUrl, phone, topBar }: Props) {
               <a href={topBar.cta.href} tabIndex={scrolled || open ? -1 : 0} className="hidden shrink-0 rounded-full border border-white/50 px-3.5 py-1 text-[11px] uppercase tracking-[0.14em] transition-colors hover:bg-white hover:text-palm lg:inline-block">{topBar.cta.label}</a>
             </p>
             <div className="flex shrink-0 items-center text-[12px] uppercase tracking-[0.14em]">
-              <a href={bookingUrl} target="_blank" rel="noopener noreferrer" tabIndex={scrolled || open ? -1 : 0} className="whitespace-nowrap pr-5 transition-colors hover:text-palm-soft">Appointment</a>
+              <a href={bookingUrl} tabIndex={scrolled || open ? -1 : 0} className="whitespace-nowrap pr-5 transition-colors hover:text-palm-soft">Appointment</a>
               <a href={tel} tabIndex={scrolled || open ? -1 : 0} className="flex items-center gap-2 whitespace-nowrap border-l border-white/45 pl-5 transition-colors hover:text-palm-soft">
                 <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z" /></svg>
                 {phone}
@@ -162,8 +162,6 @@ export default function Header({ nav, bookingUrl, phone, topBar }: Props) {
           <a href={tel} className={`hidden whitespace-nowrap text-[15px] font-semibold 2xl:block ${solid ? 'text-navy' : 'text-white'}`}>{phone}</a>
           <a
             href={bookingUrl}
-            target="_blank"
-            rel="noopener noreferrer"
             className={`group relative inline-flex items-center overflow-hidden whitespace-nowrap rounded-full px-6 py-2.5 text-[14px] font-semibold ${solid ? 'bg-navy text-white' : 'bg-white text-navy'}`}
           >
             <span className="absolute inset-0 -translate-x-full bg-palm transition-transform duration-500 ease-out group-hover:translate-x-0" />
@@ -281,7 +279,7 @@ export default function Header({ nav, bookingUrl, phone, topBar }: Props) {
                       ))}
                     </ul>
                     {m.feature && (
-                      <a href={m.feature.cta.href === 'BOOKING' ? bookingUrl : m.feature.cta.href} target={m.feature.cta.href === 'BOOKING' ? '_blank' : undefined} rel="noopener noreferrer" className="group/f relative col-span-3 block min-h-[300px] overflow-hidden rounded-2xl">
+                      <a href={m.feature.cta.href === 'BOOKING' ? bookingUrl : m.feature.cta.href}  className="group/f relative col-span-3 block min-h-[300px] overflow-hidden rounded-2xl">
                         <img src={m.feature.image} alt="" loading="lazy" style={{ objectPosition: m.feature.position }} className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover/f:scale-105" />
                         <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-navy-deep/95 via-navy-deep/35 to-navy-deep/10" />
                         <span className="absolute inset-x-0 bottom-0 p-6 text-white">
@@ -354,7 +352,7 @@ export default function Header({ nav, bookingUrl, phone, topBar }: Props) {
                 </motion.li>
               ))}
               <li className="mt-8">
-                <a href={bookingUrl} target="_blank" rel="noopener noreferrer" className="block rounded-full bg-navy py-4 text-center font-semibold text-white">Book a visit</a>
+                <a href={bookingUrl} className="block rounded-full bg-navy py-4 text-center font-semibold text-white">Book a visit</a>
                 <a href={tel} className="mt-3 block text-center text-navy/70">Or call {phone}</a>
               </li>
             </ul>

@@ -181,7 +181,7 @@ export default function TeamSection({ data, bookingUrl }: Props) {
         </ul>
 
         <motion.div {...fade(0.1)} className="mt-14 flex flex-col items-start gap-5 sm:flex-row sm:items-center lg:mt-20">
-          <a href={bookingUrl} target="_blank" rel="noopener" className="group relative inline-flex items-center gap-3 overflow-hidden rounded-full bg-palm px-8 py-4 text-[13px] font-semibold uppercase tracking-[0.2em] text-white">
+          <a href={bookingUrl} className="group relative inline-flex items-center gap-3 overflow-hidden rounded-full bg-palm px-8 py-4 text-[13px] font-semibold uppercase tracking-[0.2em] text-white">
             <span aria-hidden="true" className="absolute inset-0 -translate-x-full bg-navy transition-transform duration-500 group-hover:translate-x-0" />
             <span className="relative flex items-center gap-3">Book a visit <Arrow /></span>
           </a>

@@ -1,0 +1,16 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SimpleHero, ContactBlocks } from '../components/react/PageBlocks';
+import { locations } from '../data/locations';
+import { allServices } from '../data/service-pages';
+import { site } from '../data/site';
+const offices = locations.offices.map((o) => ({
+  slug: o.slug, city: o.city, street: o.street, cityLine: o.cityLine, image: o.image, position: o.position, blurb: o.blurb, providers: o.providers, nearby: o.nearby,
+  mapsHref: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${o.street}, ${o.cityLine}`)}`,
+}));
+const services = allServices.map((s) => s.hero.name.replace(/^The /, ''));
+---
+<BaseLayout title="Request an Appointment" description="Request an appointment at Westside Interventional Pain & Physiatry. Choose your office and we will call you back the next business day.">
+  <SimpleHero client:load eyebrow="Appointments" title="Book your visit." accent="visit." lede="Tell us which office is best for you and we will call you back on the next business day." actions={[{ label: `Call ${site.phone}`, href: `tel:${site.phone.replace(/[^\d+]/g, '')}`, primary: true }]} />
+  <ContactBlocks client:load formType="appointment" offices={offices} services={services} phone={site.phone} fax={site.fax} email={site.email} hours={[...site.hours]} api={site.contactApi} />
+</BaseLayout>

@@ -39,7 +39,7 @@ export default function JourneyBand({ data, bookingUrl }: Props) {
           </motion.h2>
           <motion.p {...fade(0.16)} className="mt-6 max-w-[48ch] text-[19px] leading-relaxed text-white/90">{data.text}</motion.p>
           <motion.div {...fade(0.24)} className="mt-10">
-            <a href={bookingUrl} target="_blank" rel="noopener" className="group relative inline-flex items-center gap-3 overflow-hidden rounded-full bg-white px-8 py-4 text-[13px] font-semibold uppercase tracking-[0.2em] text-navy transition-colors duration-500 hover:text-white">
+            <a href={bookingUrl} className="group relative inline-flex items-center gap-3 overflow-hidden rounded-full bg-white px-8 py-4 text-[13px] font-semibold uppercase tracking-[0.2em] text-navy transition-colors duration-500 hover:text-white">
               <span aria-hidden="true" className="absolute inset-0 -translate-x-full bg-palm transition-transform duration-500 group-hover:translate-x-0" />
               <span className="relative flex items-center gap-3">
                 {data.cta}

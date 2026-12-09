@@ -26,7 +26,7 @@ export default function DrCta({ data, bookingUrl, phone }: Props) {
           <motion.p {...fade(0.08)} className="mt-4 max-w-[48ch] text-[19px] leading-relaxed text-white/90">{data.text}</motion.p>
         </div>
         <motion.div {...fade(0.16)} className="flex flex-wrap gap-4">
-          <a href={bookingUrl} target="_blank" rel="noopener" className="group relative inline-flex items-center overflow-hidden rounded-full bg-white px-8 py-4 text-[13px] font-semibold uppercase tracking-[0.2em] text-palm">
+          <a href={bookingUrl} className="group relative inline-flex items-center overflow-hidden rounded-full bg-white px-8 py-4 text-[13px] font-semibold uppercase tracking-[0.2em] text-palm">
             <span aria-hidden="true" className="absolute inset-0 -translate-x-full bg-navy-deep transition-transform duration-500 group-hover:translate-x-0" />
             <span className="relative transition-colors duration-500 group-hover:text-white">{data.primary}</span>
           </a>

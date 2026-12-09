@@ -174,7 +174,7 @@ export function CtaBand({ title, accent, text, bookingUrl, phone }: { title: str
           <p className="mt-3 max-w-xl text-[19px] text-white/80">{text}</p>
         </motion.div>
         <motion.div {...fade(0.1)} className="flex flex-wrap gap-4">
-          <a href={bookingUrl} target="_blank" rel="noopener" className={btnPrimary}>
+          <a href={bookingUrl} className={btnPrimary}>
             <span aria-hidden="true" className="absolute inset-0 -translate-x-full bg-white transition-transform duration-500 group-hover:translate-x-0" />
             <span className="relative transition-colors duration-500 group-hover:text-navy">Book appointment</span>
           </a>
@@ -286,7 +286,7 @@ export function BlogArticle({ post, services, more, bookingUrl, phone }: {
               <p className="font-display text-3xl leading-tight">Have pain that won’t go away?</p>
               <p className="mt-2 text-[17px] text-white/80">Talk with one of our doctors.</p>
               <div className="mt-5 flex flex-wrap gap-3">
-                <a href={bookingUrl} target="_blank" rel="noopener" className="rounded-full bg-palm px-6 py-3 text-[12px] font-semibold uppercase tracking-[0.18em] text-white transition-colors hover:bg-white hover:text-navy">Book appointment</a>
+                <a href={bookingUrl} className="rounded-full bg-palm px-6 py-3 text-[12px] font-semibold uppercase tracking-[0.18em] text-white transition-colors hover:bg-white hover:text-navy">Book appointment</a>
                 <a href={tel(phone)} className={btnGhostDark}>Call</a>
               </div>
             </div>
@@ -333,8 +333,8 @@ function Row({ label, children }: { label: string; children: ReactNode }) {
   return <div className="flex flex-col gap-1 sm:flex-row sm:gap-4"><dt className="w-24 shrink-0 text-[12px] font-semibold uppercase tracking-[0.18em] text-palm sm:pt-1">{label}</dt><dd className="text-[18px] text-navy-deep">{children}</dd></div>;
 }
 
-export function ContactBlocks({ offices, services, phone, fax, email, hours, api }: {
-  offices: Office[]; services: string[]; phone: string; fax: string; email: string; hours: { days: string; time: string }[]; api: string;
+export function ContactBlocks({ offices, services, phone, fax, email, hours, api, formType = 'contact' }: {
+  offices: Office[]; services: string[]; phone: string; fax: string; email: string; hours: { days: string; time: string }[]; api: string; formType?: 'contact' | 'appointment';
 }) {
   const fade = useFade();
   const [status, setStatus] = useState<'idle' | 'sending' | 'done' | 'mail' | 'error'>('idle');
@@ -347,7 +347,7 @@ export function ContactBlocks({ offices, services, phone, fax, email, hours, api
     if (api) {
       setStatus('sending');
       try {
-        const res = await fetch(api, { method: 'POST', body: data });
+        const res = await fetch(api, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Object.fromEntries(data.entries())) });
         setStatus(res.ok ? 'done' : 'error');
       } catch { setStatus('error'); }
       return;
@@ -358,7 +358,7 @@ export function ContactBlocks({ offices, services, phone, fax, email, hours, api
       `Office: ${data.get('office')}`, `Interested in: ${data.get('interest') || '-'}`,
       `Best time to call: ${data.get('time') || '-'}`, '', String(data.get('message') || ''),
     ];
-    window.location.href = `mailto:${email}?subject=${encodeURIComponent('Appointment request')}&body=${encodeURIComponent(lines.join('\n'))}`;
+    window.location.href = `mailto:${email}?subject=${encodeURIComponent(formType === 'appointment' ? 'Appointment request' : 'Website message')}&body=${encodeURIComponent(lines.join('\n'))}`;
     setStatus('mail');
   }
 
@@ -367,7 +367,7 @@ export function ContactBlocks({ offices, services, phone, fax, email, hours, api
       <section className="bg-white py-16 lg:py-24" aria-label="Contact form">
         <div className="mx-auto grid max-w-[1400px] gap-12 px-6 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16 lg:px-12">
           <motion.div {...fade(0)}>
-            <Head eyebrow="Send a message" title="Tell us how we can help." accent="help." text="Fill in the form and our team will call you back on the next business day." />
+            <Head eyebrow={formType === 'appointment' ? 'Request an appointment' : 'Send a message'} title={formType === 'appointment' ? 'Tell us when and where.' : 'Tell us how we can help.'} accent={formType === 'appointment' ? 'where.' : 'help.'} text="Fill in the form and our team will call you back on the next business day." />
             {status === 'done' || status === 'mail' ? (
               <div role="status" className="mt-10 rounded-xl bg-palm-soft p-8">
                 <p className="font-display text-3xl text-navy-deep">{status === 'mail' ? 'Almost done.' : 'Thank you.'}</p>
@@ -388,6 +388,7 @@ export function ContactBlocks({ offices, services, phone, fax, email, hours, api
                 <label className="block"><span className="mb-2 block text-[15px] font-semibold text-navy-deep">I am interested in</span>
                   <select name="interest" defaultValue="" className={field}><option value="">Not sure yet</option>{services.map((s) => <option key={s}>{s}</option>)}</select></label>
                 <label className="block sm:col-span-2"><span className="mb-2 block text-[15px] font-semibold text-navy-deep">Message</span><textarea name="message" rows={5} className={field} placeholder="Tell us a little about your pain or your question." /></label>
+                <input type="hidden" name="form" value={formType} />
                 <div aria-hidden="true" className="absolute -left-[9999px]"><label>Company<input name="company" tabIndex={-1} autoComplete="off" /></label></div>
                 <label className="flex items-start gap-3 sm:col-span-2">
                   <input type="checkbox" required className="mt-1.5 h-5 w-5 accent-[#2d6133]" />

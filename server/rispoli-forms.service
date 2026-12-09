@@ -1,0 +1,16 @@
+[Unit]
+Description=WIPP website form service
+After=network.target
+
+[Service]
+User=ubuntu
+EnvironmentFile=/etc/rispoli-forms.env
+ExecStart=/usr/bin/python3 /opt/rispoli-forms/form-server.py
+Restart=always
+RestartSec=3
+NoNewPrivileges=true
+ProtectSystem=full
+ReadWritePaths=/var/log
+
+[Install]
+WantedBy=multi-user.target
